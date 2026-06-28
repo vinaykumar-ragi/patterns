@@ -1,0 +1,72 @@
+# Pattern 1 - Left-aligned Pyramid
+def pyramid(height):
+    for i in range(1, height + 1):
+        print("*" * i)
+
+# Pattern 2 - Square filled with specified character
+def square(size, char):
+    for i in range(size):
+        print(char * size)
+
+# Pattern 3 - Diamond pattern
+def diamond(width):
+    # width must be odd for symmetry - adjust if even
+    if width % 2 == 0:
+        width += 1
+    mid = width // 2
+    # Upper half including middle row
+    for i in range(mid + 1):
+        spaces = " " * (mid - i)
+        stars  = "*" * (2 * i + 1)
+        print(spaces + stars)
+    # Lower half
+    for i in range(mid - 1, -1, -1):
+        spaces = " " * (mid - i)
+        stars  = "*" * (2 * i + 1)
+        print(spaces + stars)
+
+
+# Main
+print("=" * 30)
+print("   Pattern 1: Left Pyramid (height=6)")
+print("=" * 30)
+pyramid(6)
+
+print()
+print("=" * 30)
+print("   Pattern 2: Square (size=5, char='#')")
+print("=" * 30)
+square(5, "#")
+
+print()
+print("=" * 30)
+print("   Pattern 3: Diamond (width=7)")
+print("=" * 30)
+diamond(7)
+
+Output:
+   Pattern 1: Left Pyramid (height=6)
+*
+**
+***
+****
+*****
+******
+
+
+Pattern 2: Square (size=5, char='#'
+#####
+#####
+#####
+#####
+#####
+
+
+Pattern 3: Diamond (width=7)
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *
